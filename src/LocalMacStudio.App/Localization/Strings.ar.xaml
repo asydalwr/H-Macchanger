@@ -1,0 +1,96 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="AppTitle">H-Macchanger</sys:String>
+    <sys:String x:Key="AppSubtitle">أداة متقدمة لإدارة وتغيير عناوين MAC لبطاقات الشبكة في Windows</sys:String>
+
+    <sys:String x:Key="NavDashboard">لوحة المعلومات</sys:String>
+    <sys:String x:Key="NavChangeMac">تغيير MAC</sys:String>
+    <sys:String x:Key="NavRestore">الاستعادة والتراجع</sys:String>
+    <sys:String x:Key="NavHistory">سجل العمليات</sys:String>
+    <sys:String x:Key="NavSettings">الإعدادات</sys:String>
+
+    <sys:String x:Key="BtnRefresh">تحديث المحولات</sys:String>
+    <sys:String x:Key="BtnElevate">إعادة التشغيل كمسؤول</sys:String>
+    <sys:String x:Key="AdminActive">صلاحيات المسؤول: مفعّلة</sys:String>
+    <sys:String x:Key="AdminMissing">مستخدم قياسي (يلزم تشغيل كمسؤول لتنفيذ التغيير)</sys:String>
+
+    <sys:String x:Key="KpiTotalAdapters">إجمالي بطاقات الشبكة</sys:String>
+    <sys:String x:Key="KpiChangeableAdapters">بطاقات قابلة للتغيير</sys:String>
+    <sys:String x:Key="KpiUnsupportedAdapters">غير مدعومة / مستبعدة</sys:String>
+    <sys:String x:Key="KpiLastOperation">نتيجة آخر عملية</sys:String>
+    <sys:String x:Key="KpiLastChangeDate">تاريخ آخر تغيير</sys:String>
+
+    <sys:String x:Key="LblShowIneligible">عرض المحولات غير المؤهلة (الافتراضية / VPN / Bluetooth / WWAN)</sys:String>
+    <sys:String x:Key="LblNetworkAdapters">بطاقات الشبكة المكتشفة</sys:String>
+    <sys:String x:Key="LblAdapterDetails">تفاصيل المحول المحدد</sys:String>
+    <sys:String x:Key="LblAdapterName">اسم المحول</sys:String>
+    <sys:String x:Key="LblInterfaceGuid">المعرّف الثابت (GUID)</sys:String>
+    <sys:String x:Key="LblManufacturer">الشركة المصنعة / التعريف</sys:String>
+    <sys:String x:Key="LblConnectionType">نوع الاتصال</sys:String>
+    <sys:String x:Key="LblConnectionStatus">حالة الاتصال</sys:String>
+    <sys:String x:Key="LblIpAddresses">عناوين IPv4 و IPv6</sys:String>
+    <sys:String x:Key="LblCurrentMac">عنوان MAC الحالي</sys:String>
+    <sys:String x:Key="LblPermanentMac">عنوان MAC الدائم / المصنعي</sys:String>
+    <sys:String x:Key="LblPreviousMac">عنوان MAC السابق (للتراجع)</sys:String>
+    <sys:String x:Key="LblRequestedMac">عنوان MAC المطلوب</sys:String>
+    <sys:String x:Key="LblCapabilityStatus">تحليل إمكانية تغيير MAC</sys:String>
+    <sys:String x:Key="LblNotReported">غير متاح بشكل موثوق من التعريف</sys:String>
+    <sys:String x:Key="LblNoneRecorded">لا يوجد سجل محفوظ</sys:String>
+
+    <sys:String x:Key="ChangeTitle">تغيير عنوان MAC</sys:String>
+    <sys:String x:Key="ChangeSelectAdapter">اختر محولًا مؤهلًا</sys:String>
+    <sys:String x:Key="ChangeModeLabel">وضع التغيير</sys:String>
+    <sys:String x:Key="ModeRandom">توليد عنوان MAC عشوائي (مُدار محليًا)</sys:String>
+    <sys:String x:Key="ModeCustom">عنوان MAC مخصص (Unicast و Locally Administered)</sys:String>
+    <sys:String x:Key="ChangeInputLabel">عنوان MAC المطلوب (الصيغ المدعومة: XX-XX-XX-XX-XX-XX أو XX:XX:XX:XX:XX:XX أو XXXX.XXXX.XXXX)</sys:String>
+    <sys:String x:Key="BtnGenerate">توليد عشوائي</sys:String>
+    <sys:String x:Key="BtnValidate">تحقق من العنوان</sys:String>
+    <sys:String x:Key="BtnApplyChange">تنفيذ التغيير</sys:String>
+    <sys:String x:Key="BtnCancel">إلغاء العملية</sys:String>
+    <sys:String x:Key="NoticeNoIpGuarantee">تنبيه: تغيير عنوان MAC قد يقطع اتصال الشبكة مؤقتًا، ولا يضمن الحصول على عنوان IP جديد من DHCP، ولا يضمن استمرار الاتصال.</sys:String>
+
+    <sys:String x:Key="RestoreTitle">التراجع واستعادة العنوان</sys:String>
+    <sys:String x:Key="RestoreSelectAdapter">اختر المحول</sys:String>
+    <sys:String x:Key="RestorePreviousCardTitle">التراجع عن آخر تغيير نفذته الأداة (Restore Previous MAC)</sys:String>
+    <sys:String x:Key="RestoreFactoryCardTitle">استعادة العنوان المصنعي (Factory / Permanent MAC)</sys:String>
+    <sys:String x:Key="BtnRestorePrevious">استعادة العنوان السابق</sys:String>
+    <sys:String x:Key="BtnRestoreFactory">استعادة العنوان المصنعي</sys:String>
+
+    <sys:String x:Key="HistoryTitle">سجل العمليات المحلي</sys:String>
+    <sys:String x:Key="HistorySearchPlaceholder">ابحث بالمحول أو العنوان أو نوع العملية أو الخطأ...</sys:String>
+    <sys:String x:Key="HistoryAllAdapters">جميع المحولات</sys:String>
+    <sys:String x:Key="BtnExportCsv">تصدير CSV</sys:String>
+    <sys:String x:Key="BtnExportJson">تصدير JSON</sys:String>
+    <sys:String x:Key="BtnDeleteSelected">حذف المحدد</sys:String>
+    <sys:String x:Key="BtnClearHistory">مسح السجل بالكامل</sys:String>
+
+    <sys:String x:Key="SettingsTitle">إعدادات التطبيق</sys:String>
+    <sys:String x:Key="SettingsLanguage">اللغة واتجاه الواجهة</sys:String>
+    <sys:String x:Key="SettingsTheme">المظهر (الثيم)</sys:String>
+    <sys:String x:Key="SettingsThemeDark">الوضع الداكن</sys:String>
+    <sys:String x:Key="SettingsThemeLight">الوضع الفاتح</sys:String>
+    <sys:String x:Key="SettingsConfirm">طلب تأكيد واضح قبل تنفيذ أي تغيير على MAC</sys:String>
+    <sys:String x:Key="SettingsAutoRollback">محاولة التراجع التلقائي عند فشل التحقق بعد التغيير</sys:String>
+    <sys:String x:Key="SettingsShowIneligible">عرض المحولات غير المؤهلة في لوحة المعلومات</sys:String>
+    <sys:String x:Key="SettingsAllProps">فحص خصائص التعريف الموسعة (-AllProperties)</sys:String>
+    <sys:String x:Key="SettingsPsTimeout">مهلة تنفيذ PowerShell (بالثواني)</sys:String>
+    <sys:String x:Key="SettingsWaitTimeout">مهلة انتظار عودة المحول (بالثواني)</sys:String>
+    <sys:String x:Key="SettingsStorageInfo">التخزين المحلي والسجلات (بدون أي إرسال خارجي)</sys:String>
+    <sys:String x:Key="SettingsVersionInfo">معلومات الإصدار والترخيص</sys:String>
+    <sys:String x:Key="SettingsDeveloperInfo">معلومات المطور والتواصل</sys:String>
+    <sys:String x:Key="DevGitHubLabel">حساب GitHub</sys:String>
+    <sys:String x:Key="DevPhoneLabel">رقم الهاتف</sys:String>
+    <sys:String x:Key="DevInstagramLabel">إنستغرام (Instagram)</sys:String>
+    <sys:String x:Key="DevFacebookLabel">فيسبوك (Facebook)</sys:String>
+    <sys:String x:Key="DevTelegramLabel">تيلجرام (Telegram)</sys:String>
+    <sys:String x:Key="BtnSaveSettings">حفظ الإعدادات</sys:String>
+
+    <sys:String x:Key="ConfirmDialogTitle">تأكيد تغيير عنوان MAC</sys:String>
+    <sys:String x:Key="ConfirmDialogProceed">تأكيد وتنفيذ</sys:String>
+    <sys:String x:Key="ConfirmDialogAbort">إلغاء</sys:String>
+
+    <sys:String x:Key="BtnToggleThemeToLight">الوضع الفاتح</sys:String>
+    <sys:String x:Key="BtnToggleThemeToDark">الوضع الداكن</sys:String>
+    <sys:String x:Key="BtnToggleLanguage">English</sys:String>
+</ResourceDictionary>

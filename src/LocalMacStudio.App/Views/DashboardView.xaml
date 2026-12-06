@@ -1,0 +1,223 @@
+<UserControl x:Class="LocalMacStudio.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- KPI Row -->
+        <UniformGrid Grid.Row="0" Columns="4" Margin="0,0,0,14">
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource KpiTotalAdapters}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" />
+                    <TextBlock Text="{Binding TotalAdaptersCount}" FontSize="26" FontWeight="Bold" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource KpiChangeableAdapters}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" />
+                    <TextBlock Text="{Binding ChangeableAdaptersCount}" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource SuccessBrush}" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource KpiUnsupportedAdapters}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" />
+                    <TextBlock Text="{Binding UnsupportedAdaptersCount}" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource WarningBrush}" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource KpiLastChangeDate}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" />
+                    <TextBlock Text="{Binding LastChangeDateDisplay}" FontSize="15" FontWeight="SemiBold" Margin="0,6,0,2" />
+                    <TextBlock Text="{Binding LastOperationDisplay}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextTrimming="CharacterEllipsis" ToolTip="{Binding LastOperationDisplay}" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Filter & Action Bar -->
+        <DockPanel Grid.Row="1" Margin="0,0,0,10">
+            <CheckBox DockPanel.Dock="Left"
+                      Content="{DynamicResource LblShowIneligible}"
+                      IsChecked="{Binding ShowIneligibleAdapters}"
+                      Foreground="{DynamicResource TextPrimaryBrush}"
+                      VerticalAlignment="Center" />
+            <TextBlock DockPanel.Dock="Right"
+                       Text="{Binding PowerShellPolicy, StringFormat='PowerShell Policy: {0}'}"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       VerticalAlignment="Center"
+                       FontSize="12" />
+        </DockPanel>
+
+        <!-- Adapters List + Selected Details -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.15*" />
+                <ColumnDefinition Width="14" />
+                <ColumnDefinition Width="1.15*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="{DynamicResource LblNetworkAdapters}" FontSize="15" FontWeight="Bold" Margin="0,0,0,10" />
+                    <ListBox ItemsSource="{Binding VisibleAdapters}"
+                             SelectedItem="{Binding SelectedDashboardAdapter}"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Padding" Value="0" />
+                                <Setter Property="Margin" Value="0,0,0,8" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border x:Name="Bd"
+                                                    Background="{DynamicResource BgCardAltBrush}"
+                                                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="8"
+                                                    Padding="12">
+                                                <ContentPresenter />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource NavSelectedBrush}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <DockPanel Grid.Row="0">
+                                        <Border DockPanel.Dock="Right"
+                                                Background="{Binding CapabilityStatus, Converter={StaticResource SupportStatusToBrushConverter}}"
+                                                CornerRadius="5"
+                                                Padding="8,2"
+                                                Margin="8,0,0,0">
+                                            <TextBlock Text="{Binding CapabilityStatusText}" Foreground="White" FontSize="11" FontWeight="SemiBold" />
+                                        </Border>
+                                        <TextBlock Text="{Binding CleanName}" FontWeight="Bold" FontSize="13.5" TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                    <TextBlock Grid.Row="1" Text="{Binding InterfaceDescription}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" Margin="0,3,0,4" TextTrimming="CharacterEllipsis" />
+                                    <WrapPanel Grid.Row="2">
+                                        <TextBlock Text="{Binding CategoryDisplay}" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource AccentTextBrush}" Margin="0,0,10,0" />
+                                        <TextBlock Text="{Binding Status}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,10,0" />
+                                        <TextBlock Text="{Binding CurrentMacDisplay}" Style="{StaticResource MonospaceMacTextStyle}" FontSize="11.5" />
+                                    </WrapPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel DataContext="{Binding SelectedDashboardAdapter}"
+                                Visibility="{Binding Converter={StaticResource NullToVisibilityConverter}}">
+                        <TextBlock Text="{DynamicResource LblAdapterDetails}" FontSize="15" FontWeight="Bold" Margin="0,0,0,12" />
+
+                        <!-- MAC Distinction Cards -->
+                        <UniformGrid Columns="2" Margin="0,0,0,12">
+                            <Border Background="{DynamicResource BgCardAltBrush}" BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,6,6">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource LblCurrentMac}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" />
+                                    <TextBlock Text="{Binding CurrentMacDisplay}" Style="{StaticResource MonospaceMacTextStyle}" FontSize="14.5" Margin="0,3,0,0" />
+                                    <TextBlock Text="{Binding CustomizationBadge}" Foreground="{DynamicResource AccentTextBrush}" FontSize="11" FontWeight="SemiBold" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{DynamicResource BgCardAltBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,6">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource LblPermanentMac}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" />
+                                    <TextBlock Text="{Binding PermanentMacDisplay}" Style="{StaticResource MonospaceMacTextStyle}" FontSize="13.5" Margin="0,3,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{DynamicResource BgCardAltBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,6,0">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource LblPreviousMac}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" />
+                                    <TextBlock Text="{Binding PreviousMacDisplay}" Style="{StaticResource MonospaceMacTextStyle}" FontSize="13" Margin="0,3,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{DynamicResource BgCardAltBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="10">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource LblCapabilityStatus}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" />
+                                    <TextBlock Text="{Binding CapabilityStatusText}" FontWeight="Bold" Foreground="{Binding CapabilityStatus, Converter={StaticResource SupportStatusToBrushConverter}}" FontSize="13.5" Margin="0,3,0,0" />
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <Border Visibility="{Binding IsEligible, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}"
+                                Background="{DynamicResource WarningBannerBgBrush}"
+                                BorderBrush="{DynamicResource WarningBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="10"
+                                Margin="0,0,0,12">
+                            <TextBlock Text="{Binding IneligibilityReason}" Foreground="{DynamicResource WarningBannerTextBrush}" FontWeight="Medium" TextWrapping="Wrap" FontSize="12.5" />
+                        </Border>
+
+                        <!-- Metadata Grid -->
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource LblAdapterName}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding CleanName}" FontWeight="SemiBold" Margin="0,4" TextWrapping="Wrap" />
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource LblInterfaceGuid}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding InterfaceGuid}" Style="{StaticResource MonospaceMacTextStyle}" FontSize="11.5" Margin="0,4" />
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource LblManufacturer}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Manufacturer}" Margin="0,4" TextWrapping="Wrap" />
+
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="{DynamicResource LblConnectionType}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4" />
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding CategoryDisplay}" Margin="0,4" />
+
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="{DynamicResource LblConnectionStatus}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4" />
+                            <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding Status}" Margin="0,4" />
+
+                            <TextBlock Grid.Row="5" Grid.Column="0" Text="IPv4" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4" />
+                            <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding IPv4Display}" Style="{StaticResource MonospaceMacTextStyle}" FontSize="12" Margin="0,4" TextWrapping="Wrap" />
+
+                            <TextBlock Grid.Row="6" Grid.Column="0" Text="IPv6 / Gateway" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4" />
+                            <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding GatewaysDisplay}" Style="{StaticResource MonospaceMacTextStyle}" FontSize="12" Margin="0,4" TextWrapping="Wrap" />
+                        </Grid>
+
+                        <Border Background="{DynamicResource BgCardAltBrush}" CornerRadius="8" Padding="12">
+                            <StackPanel>
+                                <TextBlock Text="Driver Analysis &amp; Evidence" FontWeight="SemiBold" Margin="0,0,0,4" />
+                                <TextBlock Text="{Binding CapabilitySummary}" TextWrapping="Wrap" FontSize="12.5" Margin="0,0,0,6" />
+                                <TextBlock Text="{Binding CapabilityEvidenceText}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11.5" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

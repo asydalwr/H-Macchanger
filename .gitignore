@@ -1,0 +1,11 @@
+## .NET build & publish outputs
+bin/
+obj/
+artifacts/
+*.user
+*.suo
+.vs/
+*.log
+*.db
+*.db-shm
+*.db-wal

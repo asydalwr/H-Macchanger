@@ -1,0 +1,11 @@
+{
+  "Language": "Arabic",
+  "Theme": "Dark",
+  "RequireConfirmationBeforeChange": true,
+  "AutoRollbackOnVerificationFailure": true,
+  "ShowIneligibleAdapters": true,
+  "QueryAllDriverProperties": true,
+  "PowerShellTimeoutSeconds": 20,
+  "AdapterRestartWaitSeconds": 15,
+  "HistoryRetentionDays": 180
+}

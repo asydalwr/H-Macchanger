@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LocalMacStudio.App/LocalMacStudio.App.csproj" />
+    <Project Path="src/LocalMacStudio.Core/LocalMacStudio.Core.csproj" />
+    <Project Path="src/LocalMacStudio.Infrastructure/LocalMacStudio.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LocalMacStudio.Tests/LocalMacStudio.Tests.csproj" />
+  </Folder>
+</Solution>

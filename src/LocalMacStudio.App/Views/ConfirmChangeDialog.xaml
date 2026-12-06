@@ -1,0 +1,90 @@
+<Window x:Class="LocalMacStudio.App.Views.ConfirmChangeDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource ConfirmDialogTitle}"
+        Icon="../Assets/app.ico"
+        Width="560"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{DynamicResource BgWindowBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="Segoe UI">
+    <Border Margin="20" Style="{StaticResource CardBorderStyle}">
+        <StackPanel>
+            <TextBlock Text="{DynamicResource ConfirmDialogTitle}"
+                       FontSize="19" FontWeight="Bold" Margin="0,0,0,12" />
+
+            <Border Background="{DynamicResource BgCardAltBrush}" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource LblAdapterName}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3" />
+                    <TextBlock Grid.Row="0" Grid.Column="1" x:Name="TxtAdapterName" FontWeight="SemiBold" Margin="0,3" TextWrapping="Wrap" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource LblInterfaceGuid}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="TxtAdapterGuid" Style="{StaticResource MonospaceMacTextStyle}" FontSize="11.5" Margin="0,3" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource ChangeModeLabel}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" x:Name="TxtOperation" FontWeight="SemiBold" Margin="0,3" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="{DynamicResource LblCurrentMac}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" x:Name="TxtCurrentMac" Style="{StaticResource MonospaceMacTextStyle}" Margin="0,3" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="{DynamicResource LblRequestedMac}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3" />
+                    <TextBlock Grid.Row="4" Grid.Column="1" x:Name="TxtTargetMac" Style="{StaticResource MonospaceMacTextStyle}" Foreground="{DynamicResource AccentTextBrush}" Margin="0,3" />
+                </Grid>
+            </Border>
+
+            <Border x:Name="RdpAlertBorder"
+                    Visibility="Collapsed"
+                    Background="{DynamicResource DangerBannerBgBrush}"
+                    BorderBrush="{DynamicResource DangerBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12"
+                    Margin="0,0,0,10">
+                <TextBlock x:Name="TxtRdpAlert"
+                           Foreground="{DynamicResource DangerBannerTextBrush}"
+                           FontWeight="Bold"
+                           TextWrapping="Wrap" />
+            </Border>
+
+            <Border Background="{DynamicResource WarningBannerBgBrush}"
+                    BorderBrush="{DynamicResource WarningBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12"
+                    Margin="0,0,0,16">
+                <TextBlock x:Name="TxtWarnings"
+                           Foreground="{DynamicResource WarningBannerTextBrush}"
+                           FontWeight="Medium"
+                           TextWrapping="Wrap"
+                           LineHeight="20" />
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="{DynamicResource ConfirmDialogAbort}"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        MinWidth="110"
+                        Margin="0,0,10,0"
+                        IsCancel="True"
+                        Click="OnCancelClick" />
+                <Button Content="{DynamicResource ConfirmDialogProceed}"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        MinWidth="130"
+                        Click="OnConfirmClick" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

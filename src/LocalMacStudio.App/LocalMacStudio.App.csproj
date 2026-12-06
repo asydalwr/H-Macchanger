@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>H-Macchanger</AssemblyName>
+    <RootNamespace>LocalMacStudio.App</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <Product>H-Macchanger</Product>
+    <Authors>asydalwr</Authors>
+    <Company>asydalwr</Company>
+    <Copyright>Copyright © 2026 asydalwr (https://github.com/asydalwr)</Copyright>
+    <Description>H-Macchanger — Professional Windows Network Adapter &amp; MAC Address Management Utility</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LocalMacStudio.Core\LocalMacStudio.Core.csproj" />
+    <ProjectReference Include="..\LocalMacStudio.Infrastructure\LocalMacStudio.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

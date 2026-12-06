@@ -1,0 +1,64 @@
+<UserControl x:Class="LocalMacStudio.App.Views.RestoreMacView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="920">
+            <TextBlock Text="{DynamicResource RestoreTitle}" FontSize="20" FontWeight="Bold" Margin="0,0,0,14" />
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource RestoreSelectAdapter}" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <ComboBox ItemsSource="{Binding AvailableAdapters}"
+                              SelectedItem="{Binding SelectedAdapter}"
+                              Padding="10,7"
+                              FontSize="13.5" />
+                </StackPanel>
+            </Border>
+
+            <!-- Restore Previous MAC Card -->
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource RestorePreviousCardTitle}" FontSize="15.5" FontWeight="Bold" Margin="0,0,0,8" />
+                    <TextBlock Text="{Binding PreviousSnapshotSummary}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                    <Button Content="{DynamicResource BtnRestorePrevious}"
+                            Command="{Binding RestorePreviousCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            HorizontalAlignment="Left" />
+                </StackPanel>
+            </Border>
+
+            <!-- Restore Factory MAC Card -->
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource RestoreFactoryCardTitle}" FontSize="15.5" FontWeight="Bold" Margin="0,0,0,6" />
+                    <TextBlock Text="{Binding FactoryStatusTitle}" Foreground="{DynamicResource AccentTextBrush}" FontWeight="SemiBold" Margin="0,0,0,6" />
+                    <TextBlock Text="{Binding FactoryStatusDetails}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" LineHeight="20" Margin="0,0,0,12" />
+                    <Button Content="{DynamicResource BtnRestoreFactory}"
+                            Command="{Binding RestoreFactoryCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            HorizontalAlignment="Left" />
+                </StackPanel>
+            </Border>
+
+            <!-- Result Card -->
+            <Border Style="{StaticResource CardBorderStyle}"
+                    DataContext="{Binding LastResult}"
+                    Visibility="{Binding Converter={StaticResource NullToVisibilityConverter}}">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,6">
+                        <Border DockPanel.Dock="Right"
+                                Background="{Binding Status, Converter={StaticResource OperationStatusToBrushConverter}}"
+                                CornerRadius="6"
+                                Padding="10,3">
+                            <TextBlock Text="{Binding Status}" Foreground="White" FontWeight="Bold" FontSize="12" />
+                        </Border>
+                        <TextBlock Text="{Binding Message}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    </DockPanel>
+                    <TextBlock Text="{Binding VerifiedMac, StringFormat='Verified MAC: {0}'}" Style="{StaticResource MonospaceMacTextStyle}" />
+                    <TextBlock Text="{Binding NetworkStateAfter, StringFormat='Network State: {0}'}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,4,0,0" />
+                    <TextBlock Text="{Binding ErrorDetails}" Visibility="{Binding ErrorDetails, Converter={StaticResource NullToVisibilityConverter}}" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap" FontSize="12" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
